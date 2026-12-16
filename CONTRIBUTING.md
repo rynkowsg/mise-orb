@@ -29,9 +29,6 @@ mise trust
 mise install
 ```
 
-One thing stays outside that: the shell checks fetch their helpers with
-[sosh](https://github.com/rynkowsg/sosh), so it has to be on `PATH`.
-
 ## Development
 
 ```bash

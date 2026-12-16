@@ -12,6 +12,7 @@ mise = "aqua:jdx/mise"
 python = "core:python"
 shellcheck = "aqua:koalaman/shellcheck"
 shfmt = "aqua:mvdan/sh"
+sosh = "http:sosh"
 uv = "aqua:astral-sh/uv"
 yamlfmt = "aqua:google/yamlfmt"
 yamllint = "pipx:yamllint"
@@ -55,6 +56,16 @@ shellcheck = "0.11.0"
 # changelog: https://github.com/mvdan/sh/blob/master/CHANGELOG.md
 # The tool lives in the mvdan/sh repo, the command is `shfmt`.
 shfmt = "3.14.1"
+
+# releases: https://github.com/rynkowsg/sosh/tags
+# changelog: https://github.com/rynkowsg/sosh/blob/main/CHANGELOG.md
+# Fetches the shell-gr helpers the @bin scripts source.
+sosh = {
+    version = "0.2.1",
+    url = "https://raw.githubusercontent.com/rynkowsg/sosh/v{{version}}/main/src/pl/rynkowski/sosh.cljc",
+    bin = "sosh",
+    depends = ["babashka"],
+}
 
 # releases: https://github.com/astral-sh/uv/releases
 # changelog: https://github.com/astral-sh/uv/blob/main/CHANGELOG.md

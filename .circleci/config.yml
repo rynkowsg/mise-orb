@@ -9,8 +9,6 @@ orbs:
   # orb info: https://circleci.com/developer/orbs/orb/circleci/orb-tools
   # changelog: https://github.com/CircleCI-Public/orb-tools-orb/releases
   orb-tools: circleci/orb-tools@12.5.0
-  # orb info: https://circleci.com/developer/orbs/orb/rynkowsg/rynkowsg
-  rynkowsg: rynkowsg/rynkowsg@0.7.0
   # orb info: https://circleci.com/developer/orbs/orb/circleci/shellcheck
   # changelog: https://github.com/CircleCI-Public/shellcheck-orb/releases
   shellcheck: circleci/shellcheck@3.5.1
@@ -37,16 +35,15 @@ jobs:
       - mise/setup:
           # Keep mise_version in sync with the mise version in mise.toml.
           mise_version: v2026.11.11 # https://github.com/jdx/mise/releases
-          # java is here because babashka needs it, and babashka runs sosh.
+          # babashka and java are here because sosh runs on babashka, and babashka needs java.
           # uv and python are here because yamllint installs through them.
           tools: >-
-            babashka java
             bats
             shellcheck
             shfmt
+            sosh babashka java
             yamlfmt
             yamllint uv python
-      - rynkowsg/install_sosh: {version: "v0.2.1"}
       - run: make format-shell/check
       - run: make format-yaml/check
       - run: make lint-shell/check
